@@ -45,10 +45,10 @@ cipher : AES-128-CBC
 key    : 3E4F5612EF64305955D543B0AE350880
 iv     : 8049E91025A6B54876C3B4868090D3FC
 padding: none (zero padding, 2 trailing zero bytes)
-layout : 144-byte opaque header + XML
+layout : 128-byte raw header (RSA-1024 signature) + AES-128-CBC ciphertext
 ```
 
-The first 144 bytes are high-entropy and contain no length/CRC/hash field; comparison with a second export is byte-identical, so there is no timestamp or nonce. It is consistent with a 128-byte RSA-1024 signature plus 16 bytes of prefix/salt.
+The first 128 bytes are a high-entropy header with no length/CRC/hash field — the RSA-1024 signature over the XML. It is not part of the CBC stream; the ciphertext begins at byte 128 and decrypts with the static IV. A second export is byte-identical, so there is no timestamp or nonce. Verified against the reference plaintext: 18,446 bytes, sha256 `57db5bf9…`.
 
 ### 2.3 Credentials recovered
 

@@ -39,7 +39,7 @@ Every path that did not work, what was tried, and the evidence. Kept deliberatel
 **Idea.** Decrypt the config, add a known CLI password or user, re-encrypt, upload via `/html/management/cfgfile.asp`.
 
 **What was found.**
-- The 144-byte header has no CRC/length/hash field.
+- The 128-byte header has no CRC/length/hash field.
 - The import path in `libcfmapi.so` calls `rsa_verify` (`ATP_CFM_ExtDigVerifyCfg`); export calls `rsa_sign`.
 - Attempts to verify with `root.pem`, `servercert.pem`, `handy_rsa_key` and PKCS1v15/PSS over multiple XML offsets failed.
 - The signing private key is not in the rootfs.
