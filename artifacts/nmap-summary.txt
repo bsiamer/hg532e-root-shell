@@ -1,0 +1,26 @@
+nmap -sS -sU --top-ports 100 -sV -sC --script vuln -p- -T3 192.168.1.1
+(excerpt, 2026-11-27)
+
+PORT     STATE         SERVICE    VERSION
+22/tcp   open          ssh        Dropbear sshd 0.50 (protocol 2.0)
+23/tcp   open          telnet     Huawei HG655b DSL router telnetd   [service fingerprint]
+53/tcp   open          tcpwrapped
+80/tcp   open          http       (ASP web UI, title "Login")
+443/tcp  open          ssl/https?
+| ssl-poodle:
+|   VULNERABLE: SSL POODLE information leak
+|   CVE:CVE-2014-3566
+|   Check results: TLS_RSA_WITH_AES_128_CBC_SHA
+53/udp   open          domain?
+67/udp   open|filtered dhcps
+514/udp  open|filtered syslog
+1900/udp open          upnp?
+
+MAC Address: 60:E7:01:77:48:19 (Huawei Technologies)
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel, cpe:/h:huawei:hg655b
+
+Notes:
+- 37215/tcp was NOT open during this scan; it appeared later. A single scan is
+  not conclusive for the UPnP/TR-064 service.
+- The "HG655b" telnet match is a fingerprint, not a banner: the string does not
+  occur in the HG532e firmware.

@@ -1,0 +1,216 @@
+<?xml version="1.0" ?>
+<InternetGatewayDeviceConfig>
+<InternetGatewayDevice>
+<DeviceInfo ProvisioningCode="" X_UpgNeedShaEncrypt="0">
+<X_PortalManagement Enable="0" PortalUrl-Computer="" PortalUrl-STB="" PortalUrl-Phone=""/>
+<X_ServiceManage TelnetEnable="1" TelnetPort="23" QuickConfigured="0" ManufactureConfigured="0" FirstBoot="0" ConsoleEnable="" WanManagementEnable="1">
+<ObjExtention>
+<QuickConfigured Notify="0" AccList="65535" Resv="0" HideBits="65534"/>
+</ObjExtention>
+</X_ServiceManage>
+</DeviceInfo>
+<ManagementServer URL="http://acs.huawei.com:7547/ACS-server/ACS" Username="hgw" Password="hgw" PeriodicInformEnable="0" PeriodicInformInterval="86400" ParameterKey="0" ConnectionRequestUsername="acs" ConnectionRequestPassword="acs" X_SSLCertEnable="0" ManageableDeviceNotificationLimit="0" UDPConnectionRequestAddressNotificationLimit="0" STUNEnable="0" STUNServerAddress="" STUNServerPort="3478" STUNUsername="handy" STUNPassword="handy" STUNMaximumKeepAlivePeriod="90" STUNMinimumKeepAlivePeriod="30" X_ConnReqPort="7547" EnableCWMP="0">
+</ManagementServer>
+<Time Enable="1" X_SNTPFailInterval="0" X_SNTPSuccessInterval="0" NTPServer1="clock.fmt.he.net" NTPServer2="clock.nyc.he.net" NTPServer3="clock.sjc.he.net" NTPServer4="clock.via.net" NTPServer5="" LocalTimeZoneName="GMT-01:00" X_Label="31"/>
+<UserInterface>
+<X_Web Timeout="5" Language="en">
+<UserInfo NumberOfInstances="2">
+<UserInfoInstance InstanceID="1" Username="admin" Userpassword="a776434cf87d8aa2d1c5543f997f45cdf0001095e0d8bb8222f1539eaf7d51f7"/>
+<UserInfoInstance InstanceID="2" Username="user" Userpassword="04f8996da763b7a969b1028ee3007569eaf3a635486ddab211d512c85b9df8fb"/>
+</UserInfo>
+</X_Web>
+<X_Cli>
+<UserInfo NumberOfInstances="1">
+<UserInfoInstance InstanceID="1" Username="!!Huawei" Userpassword="f0bd270e93971cd1c35c97d2316df5bc538db42eb9d9ea9310963f949c1510a3" Userlevel="0"/>
+</UserInfo>
+</X_Cli>
+</UserInterface>
+<X_SyslogConfig Enable="0" Level="Debug" DisplayLevel="Debug" LogServerEnable="0" MainServer="" MainServerPort="514" MinorServer="" MinorServerPort="514"/>
+<Layer3Forwarding X_AutoDefaultGatewayEnable="0" X_DefaultGatewayIPAddress="" DefaultConnectionService="">
+</Layer3Forwarding>
+<TraceRouteDiagnostics>
+</TraceRouteDiagnostics>
+<LANDevice NumberOfInstances="1">
+<LANDeviceInstance InstanceID="1" X_WLANEnable="1">
+<LANHostConfigManagement DHCPServerConfigurable="1" DHCPServerEnable="1" MinAddress="192.168.1.2" MaxAddress="192.168.1.6" ReservedAddresses="" DNSServers="" DomainName="" IPRouters="" DHCPLeaseTime="86400">
+<X_DHCPv6 DHCPServerEnable="1" UseAllocatedWAN="UseAllocatedSubnet" AssociatedConnection="" Prefix="" PrefixLength="64" Preferredlifetime="3600" Validlifetime="7200" DNSServer="" DomainName=""/>
+<X_SLAAC RouterAdvertisementEnable="1" UseAllocatedWAN="UseAllocatedSubnet" AssociatedConnection="" Prefix="" PrefixLength="64" Preferredlifetime="3600" Validlifetime="7200" ULAAllocatedMode="ULAAuto" ULAPrefix="" ULAPrefixLength="64" ULAPreferredlifetime="3600" ULAValidlifetime="7200"/>
+<DHCPConditionalServingPool NumberOfInstances="4">
+<ObjExtention MaxInstanceNum="4"/>
+<DHCPConditionalServingPoolInstance InstanceID="1" Enable="1" MinAddress="0.0.0.0" MaxAddress="0.0.0.0" VendorClassID="STB" X_DeviveDhcpRelay="0" X_DeviceDhcpType=""/>
+<DHCPConditionalServingPoolInstance InstanceID="2" Enable="1" MinAddress="0.0.0.0" MaxAddress="0.0.0.0" VendorClassID="Phone" X_DeviveDhcpRelay="0" X_DeviceDhcpType=""/>
+<DHCPConditionalServingPoolInstance InstanceID="3" Enable="1" MinAddress="0.0.0.0" MaxAddress="0.0.0.0" VendorClassID="Camera" X_DeviveDhcpRelay="0" X_DeviceDhcpType=""/>
+<DHCPConditionalServingPoolInstance InstanceID="4" Enable="1" MinAddress="0.0.0.0" MaxAddress="0.0.0.0" VendorClassID="Computer" X_DeviveDhcpRelay="0" X_DeviceDhcpType=""/>
+</DHCPConditionalServingPool>
+<IPInterface NumberOfInstances="1">
+<IPInterfaceInstance InstanceID="1" Enable="0" IPInterfaceIPAddress="192.168.1.1" IPInterfaceSubnetMask="255.255.255.0" IPInterfaceAddressingType="DHCP" X_RouteProtocolRx="Off" X_RIPOperation="Active"/>
+</IPInterface>
+</LANHostConfigManagement>
+<LANEthernetInterfaceConfig NumberOfInstances="4">
+<ObjExtention MaxInstanceNum="4"/>
+<LANEthernetInterfaceConfigInstance InstanceID="1" Enable="1">
+</LANEthernetInterfaceConfigInstance>
+<LANEthernetInterfaceConfigInstance InstanceID="2" Enable="1">
+</LANEthernetInterfaceConfigInstance>
+<LANEthernetInterfaceConfigInstance InstanceID="3" Enable="1">
+</LANEthernetInterfaceConfigInstance>
+<LANEthernetInterfaceConfigInstance InstanceID="4" Enable="1">
+</LANEthernetInterfaceConfigInstance>
+</LANEthernetInterfaceConfig>
+<WLANConfiguration NumberOfInstances="4">
+<WLANConfigurationInstance InstanceID="1" SSIDAdvertisementEnabled="1" Enable="1" MaxBitRate="Auto" Channel="6" AutoChannelEnable="1" RegulatoryDomain="DZ" SSID="DJAWEB_74819" BeaconType="11i" MACAddressControlEnabled="0" Standard="b/g/n" WEPKeyIndex="1" WEPEncryptionLevel="104-bit" BasicEncryptionModes="None" BasicAuthenticationMode="None" WPAEncryptionModes="AESEncryption" WPAAuthenticationMode="PSKAuthentication" IEEE11iEncryptionModes="TKIPEncryption" IEEE11iAuthenticationMode="PSKAuthentication" WMMEnable="0" X_MixedEncryptionModes="AESEncryption" X_MixedAuthenticationMode="PSKAuthentication" X_PowerValue="20" X_AssociateDeviceNum="16" X_WlanMacFilterpolicy="0" X_WlanStaWakeEnable="0" X_WlanIsolateControl="0" X_Wlan11NBWControl="20/40" X_Wlan11NGIControl="long" X_Wlan11NHtMcs="33">
+<WPS Enable="0" X_WPSMode="ap-pbc" DevicePassword="78172487" PinPhrase=""/>
+<WEPKey NumberOfInstances="4">
+<WEPKeyInstance InstanceID="1" WEPKey="1111111111111"/>
+<WEPKeyInstance InstanceID="2" WEPKey="2222222222222"/>
+<WEPKeyInstance InstanceID="3" WEPKey="3333333333333"/>
+<WEPKeyInstance InstanceID="4" WEPKey="4444444444444"/>
+</WEPKey>
+<PreSharedKey NumberOfInstances="1">
+<PreSharedKeyInstance InstanceID="1" PreSharedKey="8319126293B4E"/>
+</PreSharedKey>
+</WLANConfigurationInstance>
+<WLANConfigurationInstance InstanceID="2" SSIDAdvertisementEnabled="1" Enable="0" MaxBitRate="Auto" Channel="6" AutoChannelEnable="1" RegulatoryDomain="DZ" SSID="HG532e-SSID2" BeaconType="None" MACAddressControlEnabled="0" Standard="b/g/n" WEPKeyIndex="1" WEPEncryptionLevel="104-bit" BasicEncryptionModes="WEPEncryption" BasicAuthenticationMode="None" WPAEncryptionModes="AESEncryption" WPAAuthenticationMode="PSKAuthentication" IEEE11iEncryptionModes="AESEncryption" IEEE11iAuthenticationMode="PSKAuthentication" WMMEnable="0" X_MixedEncryptionModes="AESEncryption" X_MixedAuthenticationMode="PSKAuthentication" X_PowerValue="20" X_AssociateDeviceNum="16" X_WlanMacFilterpolicy="0" X_WlanStaWakeEnable="0" X_WlanIsolateControl="0" X_Wlan11NBWControl="20/40" X_Wlan11NGIControl="long" X_Wlan11NHtMcs="33">
+<WPS Enable="0" X_WPSMode="ap-pin" DevicePassword="" PinPhrase=""/>
+<WEPKey NumberOfInstances="4">
+<WEPKeyInstance InstanceID="1" WEPKey="1111111111111"/>
+<WEPKeyInstance InstanceID="2" WEPKey="2222222222222"/>
+<WEPKeyInstance InstanceID="3" WEPKey="3333333333333"/>
+<WEPKeyInstance InstanceID="4" WEPKey="4444444444444"/>
+</WEPKey>
+<PreSharedKey NumberOfInstances="1">
+<PreSharedKeyInstance InstanceID="1" PreSharedKey="1234567890"/>
+</PreSharedKey>
+</WLANConfigurationInstance>
+<WLANConfigurationInstance InstanceID="3" SSIDAdvertisementEnabled="1" Enable="0" MaxBitRate="Auto" Channel="6" AutoChannelEnable="1" RegulatoryDomain="DZ" SSID="HG532e-SSID3" BeaconType="None" MACAddressControlEnabled="0" Standard="b/g/n" WEPKeyIndex="1" WEPEncryptionLevel="104-bit" BasicEncryptionModes="WEPEncryption" BasicAuthenticationMode="None" WPAEncryptionModes="AESEncryption" WPAAuthenticationMode="PSKAuthentication" IEEE11iEncryptionModes="AESEncryption" IEEE11iAuthenticationMode="PSKAuthentication" WMMEnable="0" X_MixedEncryptionModes="AESEncryption" X_MixedAuthenticationMode="PSKAuthentication" X_PowerValue="20" X_AssociateDeviceNum="16" X_WlanMacFilterpolicy="0" X_WlanStaWakeEnable="0" X_WlanIsolateControl="0" X_Wlan11NBWControl="20/40" X_Wlan11NGIControl="long" X_Wlan11NHtMcs="33">
+<WPS Enable="0" X_WPSMode="ap-pin" DevicePassword="" PinPhrase=""/>
+<WEPKey NumberOfInstances="4">
+<WEPKeyInstance InstanceID="1" WEPKey="1111111111111"/>
+<WEPKeyInstance InstanceID="2" WEPKey="2222222222222"/>
+<WEPKeyInstance InstanceID="3" WEPKey="3333333333333"/>
+<WEPKeyInstance InstanceID="4" WEPKey="4444444444444"/>
+</WEPKey>
+<PreSharedKey NumberOfInstances="1">
+<PreSharedKeyInstance InstanceID="1" PreSharedKey="1234567890"/>
+</PreSharedKey>
+</WLANConfigurationInstance>
+<WLANConfigurationInstance InstanceID="4" SSIDAdvertisementEnabled="1" Enable="0" MaxBitRate="Auto" Channel="6" AutoChannelEnable="1" RegulatoryDomain="DZ" SSID="HG532e-SSID4" BeaconType="None" MACAddressControlEnabled="0" Standard="b/g/n" WEPKeyIndex="1" WEPEncryptionLevel="104-bit" BasicEncryptionModes="WEPEncryption" BasicAuthenticationMode="None" WPAEncryptionModes="AESEncryption" WPAAuthenticationMode="PSKAuthentication" IEEE11iEncryptionModes="AESEncryption" IEEE11iAuthenticationMode="PSKAuthentication" WMMEnable="0" X_MixedEncryptionModes="AESEncryption" X_MixedAuthenticationMode="PSKAuthentication" X_PowerValue="20" X_AssociateDeviceNum="16" X_WlanMacFilterpolicy="0" X_WlanStaWakeEnable="0" X_WlanIsolateControl="0" X_Wlan11NBWControl="20/40" X_Wlan11NGIControl="long" X_Wlan11NHtMcs="33">
+<WPS Enable="0" X_WPSMode="ap-pin" DevicePassword="" PinPhrase=""/>
+<WEPKey NumberOfInstances="4">
+<WEPKeyInstance InstanceID="1" WEPKey="1111111111111"/>
+<WEPKeyInstance InstanceID="2" WEPKey="2222222222222"/>
+<WEPKeyInstance InstanceID="3" WEPKey="3333333333333"/>
+<WEPKeyInstance InstanceID="4" WEPKey="4444444444444"/>
+</WEPKey>
+<PreSharedKey NumberOfInstances="1">
+<PreSharedKeyInstance InstanceID="1" PreSharedKey="1234567890"/>
+</PreSharedKey>
+</WLANConfigurationInstance>
+</WLANConfiguration>
+<Hosts>
+</Hosts>
+</LANDeviceInstance>
+</LANDevice>
+<WANDevice NumberOfInstances="1">
+<WANDeviceInstance InstanceID="1">
+<WANCommonInterfaceConfig WANAccessType="DSL" Layer1UpstreamMaxBitRate="100000000" Layer1DownstreamMaxBitRate="100000000">
+</WANCommonInterfaceConfig>
+<WANDSLInterfaceConfig Enable="1" X_ConfigMode="ALL" X_BitSwap="1" X_Sra="0">
+<Stats>
+</Stats>
+</WANDSLInterfaceConfig>
+<WANConnectionDevice NumberOfInstances="3">
+<ObjExtention MaxInstanceNum="3"/>
+<WANConnectionDeviceInstance InstanceID="1">
+<WANDSLLinkConfig Enable="1" LinkType="EoA" DestinationAddress="PVC:0/38" ATMEncapsulation="LLC" ATMQoS="UBR" ATMPeakCellRate="754" ATMMaximumBurstSize="0" ATMSustainableCellRate="0" X_VLANIDMark="-1" X_802-1pMark="-1"/>
+<WANPPPConnection NumberOfInstances="1">
+<WANPPPConnectionInstance InstanceID="1" Enable="1" PossibleConnectionTypes="IP_Routed,PPPoE_Bridged,DHCP_Spoofed" ConnectionType="PPPoE_Bridged" Name="" AutoDisconnectTime="0" IdleDisconnectTime="0" NATEnabled="0" Username="ppp" Password="ppp" PPPAuthenticationProtocol="AUTO" MaxMRUSize="1492" MaxMTUSize="1492" X_TCP_MSS="0" DNSEnabled="0" DNSOverrideAllowed="0" DNSServers="" MACAddress="" MACAddressOverride="0" PPPoEACName="" PPPoEServiceName="" ConnectionTrigger="AlwaysOn" RouteProtocolRx="Off" X_RIPOperation="Passive" PPPLCPEcho="30" PPPLCPEchoRetry="3" X_LanInterface="" X_ServiceList="INTERNET" X_DHCPRelay="0" X_IPv4Enable="1" X_IPv6Enable="0" X_IPv6AddressingType="SLAAC" X_IPv6DefaultGateway="" X_IPv6DNSEnabled="1" X_IPv6DNSOverrideAllowed="1" X_IPv6DNSServers="" X_IPv6Address="" X_IPv6PrefixLength="0" X_IPv6AddrGlobalMode="1" X_IPv6AddrGlobalInterfaceID=":0:0:0:1" X_TunnelType="" X_TunnelEndpoint="" X_PasswordIsNull="0">
+<X_DMZ DMZEnable="0" DMZHostIPAddress=""/>
+</WANPPPConnectionInstance>
+</WANPPPConnection>
+</WANConnectionDeviceInstance>
+<WANConnectionDeviceInstance InstanceID="2">
+<WANDSLLinkConfig Enable="1" LinkType="EoA" DestinationAddress="PVC:0/35" ATMEncapsulation="LLC" ATMQoS="UBR" ATMPeakCellRate="0" ATMMaximumBurstSize="0" ATMSustainableCellRate="0" X_VLANIDMark="-1" X_802-1pMark="-1"/>
+<WANPPPConnection NumberOfInstances="1">
+<WANPPPConnectionInstance InstanceID="1" Enable="1" PossibleConnectionTypes="IP_Routed,PPPoE_Bridged,DHCP_Spoofed" ConnectionType="PPPoE_Bridged" Name="" AutoDisconnectTime="0" IdleDisconnectTime="0" NATEnabled="0" Username="" Password="" PPPAuthenticationProtocol="AUTO" MaxMRUSize="1492" MaxMTUSize="1492" X_TCP_MSS="0" DNSEnabled="0" DNSOverrideAllowed="0" DNSServers="" MACAddress="" MACAddressOverride="0" PPPoEACName="" PPPoEServiceName="" ConnectionTrigger="AlwaysOn" RouteProtocolRx="Off" X_RIPOperation="Active" PPPLCPEcho="30" PPPLCPEchoRetry="3" X_LanInterface="" X_ServiceList="INTERNET" X_DHCPRelay="0" X_IPv4Enable="1" X_IPv6Enable="0" X_IPv6AddressingType="SLAAC" X_IPv6DefaultGateway="" X_IPv6DNSEnabled="1" X_IPv6DNSOverrideAllowed="1" X_IPv6DNSServers="" X_IPv6Address="" X_IPv6PrefixLength="0" X_IPv6AddrGlobalMode="1" X_IPv6AddrGlobalInterfaceID=":0:0:0:1" X_TunnelType="" X_TunnelEndpoint="" X_PasswordIsNull="0">
+<X_DMZ DMZEnable="0" DMZHostIPAddress=""/>
+</WANPPPConnectionInstance>
+</WANPPPConnection>
+</WANConnectionDeviceInstance>
+<WANConnectionDeviceInstance InstanceID="3">
+<WANDSLLinkConfig Enable="1" LinkType="EoA" DestinationAddress="PVC:8/35" ATMEncapsulation="LLC" ATMQoS="UBR" ATMPeakCellRate="0" ATMMaximumBurstSize="0" ATMSustainableCellRate="0" X_VLANIDMark="-1" X_802-1pMark="-1"/>
+<WANPPPConnection NumberOfInstances="1">
+<WANPPPConnectionInstance InstanceID="1" Enable="1" PossibleConnectionTypes="IP_Routed,PPPoE_Bridged,DHCP_Spoofed" ConnectionType="PPPoE_Bridged" Name="" AutoDisconnectTime="0" IdleDisconnectTime="0" NATEnabled="0" Username="" Password="" PPPAuthenticationProtocol="AUTO" MaxMRUSize="1492" MaxMTUSize="1492" X_TCP_MSS="0" DNSEnabled="0" DNSOverrideAllowed="0" DNSServers="" MACAddress="" MACAddressOverride="0" PPPoEACName="" PPPoEServiceName="" ConnectionTrigger="AlwaysOn" RouteProtocolRx="Off" X_RIPOperation="Active" PPPLCPEcho="30" PPPLCPEchoRetry="3" X_LanInterface="" X_ServiceList="INTERNET" X_DHCPRelay="0" X_IPv4Enable="1" X_IPv6Enable="0" X_IPv6AddressingType="SLAAC" X_IPv6DefaultGateway="" X_IPv6DNSEnabled="1" X_IPv6DNSOverrideAllowed="1" X_IPv6DNSServers="" X_IPv6Address="" X_IPv6PrefixLength="0" X_IPv6AddrGlobalMode="1" X_IPv6AddrGlobalInterfaceID=":0:0:0:1" X_TunnelType="" X_TunnelEndpoint="" X_PasswordIsNull="0">
+<X_DMZ DMZEnable="0" DMZHostIPAddress=""/>
+</WANPPPConnectionInstance>
+</WANPPPConnection>
+</WANConnectionDeviceInstance>
+</WANConnectionDevice>
+</WANDeviceInstance>
+</WANDevice>
+<Layer2Bridging>
+<Bridge NumberOfInstances="1">
+<BridgeInstance InstanceID="1" BridgeName="br0"/>
+</Bridge>
+</Layer2Bridging>
+<Services>
+<X_ALGAbility H323Enable="1" SIPEnable="1" SIPPort="5060" SIPWanPath="" RTSPEnable="1" L2TPEnable="1" IPSECEnable="1" PPTPEnable="1"/>
+<X_IPTV IGMPProxyEnable="0" IGMPSnoopingEnable="1" GroupNumber="32" WanList="" DownVersion="3"/>
+<X_IPTV6 MLDProxyEnable="0" MLDSnoopingEnable="1" Wan6List=""/>
+<X_IPv6 Enable="1" LANLinkLocalMode="1" LANLinkLocalInterfaceID=":0:0:0:1" LANGlobalMode="1" LANGlobalInterfaceID=":0:0:0:1"/>
+<X_UPnP Enable="1" TR064ConfigPwd="admin"/>
+<X_Mirror Enable="0" LanInterface="" WlanWanInterface="0"/>
+<X_RemoteUpgrade RemoteURL="" UserName="" Password=""/>
+</Services>
+<QueueManagement Enable="0" X_BandWidth="0" X_QueueType="PQ" MaxQueues="4" MaxClassificationEntries="32">
+<Queue NumberOfInstances="4">
+<ObjExtention MaxInstanceNum="4"/>
+<QueueInstance InstanceID="1" QueueEnable="1" QueueWeight="1"/>
+<QueueInstance InstanceID="2" QueueEnable="1" QueueWeight="1"/>
+<QueueInstance InstanceID="3" QueueEnable="1" QueueWeight="1"/>
+<QueueInstance InstanceID="4" QueueEnable="1" QueueWeight="1"/>
+</Queue>
+<Policer NumberOfInstances="4">
+<ObjExtention MaxInstanceNum="4"/>
+<PolicerInstance InstanceID="1" PolicerEnable="1" CommittedRate="0" CommittedBurstSize="0" PeakRate="0" PeakBurstSize="0"/>
+<PolicerInstance InstanceID="2" PolicerEnable="1" CommittedRate="0" CommittedBurstSize="0" PeakRate="0" PeakBurstSize="0"/>
+<PolicerInstance InstanceID="3" PolicerEnable="1" CommittedRate="0" CommittedBurstSize="0" PeakRate="0" PeakBurstSize="0"/>
+<PolicerInstance InstanceID="4" PolicerEnable="1" CommittedRate="0" CommittedBurstSize="0" PeakRate="0" PeakBurstSize="0"/>
+</Policer>
+</QueueManagement>
+<X_FireWall CurrentLevel="Low">
+<FilterMode NumberOfInstances="3">
+<ObjExtention MaxInstanceNum="3"/>
+<FilterModeInstance InstanceID="1" Level="Off" Revisable="0">
+</FilterModeInstance>
+<FilterModeInstance InstanceID="2" Level="Low" Revisable="0">
+<IpFilter NumberOfInstances="2">
+<ObjExtention MaxInstanceNum="2"/>
+<IpFilterInstance InstanceID="1" Name="Low-Lan" Status="1" Priority="255" Interface="br0" SourceIPStart="" SourceIPEnd="" DestIPStart="" DestIPEnd="" Protocol="ALL" SourcePortStart="0" SourcePortEnd="0" DestPortStart="0" DestPortEnd="0"/>
+<IpFilterInstance InstanceID="2" Name="Low-All" Status="2" Priority="255" Interface="ALL" SourceIPStart="" SourceIPEnd="" DestIPStart="" DestIPEnd="" Protocol="ALL" SourcePortStart="0" SourcePortEnd="0" DestPortStart="0" DestPortEnd="0"/>
+</IpFilter>
+</FilterModeInstance>
+<FilterModeInstance InstanceID="3" Level="High" Revisable="0">
+<IpFilter NumberOfInstances="1">
+<IpFilterInstance InstanceID="1" Name="High-Ip" Status="2" Priority="255" Interface="ALL" SourceIPStart="" SourceIPEnd="" DestIPStart="" DestIPEnd="" Protocol="ALL" SourcePortStart="0" SourcePortEnd="0" DestPortStart="0" DestPortEnd="0"/>
+</IpFilter>
+<AppFilter NumberOfInstances="3">
+<ObjExtention MaxInstanceNum="3"/>
+<AppFilterInstance InstanceID="1" Name="DNS" Status="1" Protocol="UDP" Port="53"/>
+<AppFilterInstance InstanceID="2" Name="FTP" Status="1" Protocol="TCP" Port="21"/>
+<AppFilterInstance InstanceID="3" Name="HTTP" Status="1" Protocol="TCP" Port="80"/>
+</AppFilter>
+</FilterModeInstance>
+</FilterMode>
+</X_FireWall>
+<DosAttack SynFlooding="1" IcmpFlooding="1" ArpAttack="1"/>
+<ACL NumberOfInstances="5">
+<ObjExtention MaxInstanceNum="5"/>
+<ACLInstance InstanceID="1" X_Service="HTTP" X_Direction="LAN" X_StartIpAddr="" X_EndIpAddr=""/>
+<ACLInstance InstanceID="2" X_Service="ICMP" X_Direction="LAN" X_StartIpAddr="" X_EndIpAddr=""/>
+<ACLInstance InstanceID="3" X_Service="HTTPS" X_Direction="LAN" X_StartIpAddr="" X_EndIpAddr=""/>
+<ACLInstance InstanceID="4" X_Service="TELNET" X_Direction="LAN" X_StartIpAddr="" X_EndIpAddr=""/>
+<ACLInstance InstanceID="5" X_Service="SSH" X_Direction="LAN" X_StartIpAddr="" X_EndIpAddr=""/>
+</ACL>
+</InternetGatewayDevice>
+</InternetGatewayDeviceConfig>
