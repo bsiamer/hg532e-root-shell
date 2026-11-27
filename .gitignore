@@ -1,0 +1,8 @@
+work/
+*.bin
+*.squashfs
+*.rar
+*.log
+__pycache__/
+*.pyc
+.env
