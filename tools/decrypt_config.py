@@ -3,7 +3,11 @@
 
 Format
 ------
+The *entire* file is encrypted. The decrypted plaintext is:
+
     144-byte opaque header (RSA-1024 signature + prefix) | XML body | zero padding
+
+Do not skip bytes before decrypting: the header is inside the ciphertext.
 
 Crypto
 ------
@@ -34,18 +38,16 @@ def _pad16(data: bytes) -> bytes:
 
 
 def decrypt(blob: bytes) -> bytes:
-    """Return the plaintext XML (header is preserved in the caller's blob)."""
-    body = blob[HEADER_LEN:]
-    body = body[: len(body) - (len(body) % 16)]
-    plain = AES.new(KEY, AES.MODE_CBC, IV).decrypt(body)
-    return plain.rstrip(b"\x00")
+    """Decrypt the whole file and return the XML (header removed)."""
+    blob = blob[: len(blob) - (len(blob) % 16)]
+    plain = AES.new(KEY, AES.MODE_CBC, IV).decrypt(blob)
+    return plain[HEADER_LEN:].rstrip(b"\x00")
 
 
 def encrypt(xml: bytes) -> bytes:
-    """Return header + encrypted XML, ready to import (signature will be stale)."""
-    header = b"\x00" * HEADER_LEN
-    ct = AES.new(KEY, AES.MODE_CBC, IV).encrypt(_pad16(xml))
-    return header + ct
+    """Build a full encrypted export. The signature will be invalid."""
+    plaintext = _pad16(b"\x00" * HEADER_LEN + xml)
+    return AES.new(KEY, AES.MODE_CBC, IV).encrypt(plaintext)
 
 
 def main() -> None:
@@ -53,17 +55,10 @@ def main() -> None:
     ap.add_argument("input", help="downloadconfigfile.conf or a decrypted XML")
     ap.add_argument("-o", "--output", help="output path (default: stdout)")
     ap.add_argument("-e", "--encrypt", action="store_true", help="encrypt instead of decrypt")
-    ap.add_argument("--keep-header", action="store_true",
-                    help="on decrypt, prepend the original 144-byte header to the output")
     args = ap.parse_args()
 
     blob = open(args.input, "rb").read()
-
-    if args.encrypt:
-        out = encrypt(blob)
-    else:
-        xml = decrypt(blob)
-        out = (blob[:HEADER_LEN] + xml) if args.keep_header else xml
+    out = encrypt(blob) if args.encrypt else decrypt(blob)
 
     if args.output:
         open(args.output, "wb").write(out)
