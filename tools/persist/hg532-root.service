@@ -1,0 +1,8 @@
+[Unit]
+Description=Re-establish a root shell on the Huawei HG532e
+After=network-online.target
+
+[Service]
+Type=oneshot
+Environment=ROUTER=192.168.1.1 SHELL_PORT=2222 SSID=DJAWEB_74819 WIFI_IF=wlp2s0
+ExecStart=/usr/local/bin/hg532-root.sh
